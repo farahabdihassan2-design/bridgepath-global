@@ -107,7 +107,7 @@ function Overview() {
           <p>Three connected pathways. One future without borders.</p>
         </div>
         <span className="live-label">
-          <span className="event-dot" />A connected ecosystem for displaced talent
+          <span className="event-dot" />A connected ecosystem for global talent
         </span>
       </div>
       <section className="hero">

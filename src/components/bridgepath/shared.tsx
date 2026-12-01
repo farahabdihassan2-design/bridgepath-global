@@ -44,7 +44,7 @@ export function Header() {
           <span className="event-dot" /> BridgePath
         </span>
         <span className="event-sub">
-          Unlocking Displaced Talent <span className="mx-2">/</span> SDG-aligned innovation{" "}
+          Pathways for Global Talent <span className="mx-2">/</span> SDG-aligned innovation{" "}
           <ArrowUpRight size={12} />
         </span>
       </div>

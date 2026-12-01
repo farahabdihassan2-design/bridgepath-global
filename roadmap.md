@@ -14,3 +14,4 @@
 
 - [x] Update hero subheading and badge; add Chinese guidance to the existing language switcher.
 - [x] Verify language switching, saved selection and unchanged layout and checklist behavior.
+- [x] Replace the last two header phrases with global-talent wording; verify announcement bar and sub-header text and layout.
