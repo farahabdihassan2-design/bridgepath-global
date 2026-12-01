@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "BridgePath | Pathways for displaced talent" },
+      { title: "BridgePath | Pathways for global talent" },
       {
         name: "description",
         content: "Skills-first pathways to meaningful employment for skilled refugees.",

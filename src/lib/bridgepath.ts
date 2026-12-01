@@ -1,3 +1,4 @@
+import { professionDetails, professionFor } from "./professions";
 export type Candidate = {
   name: string;
   role: string;
@@ -8,6 +9,7 @@ export type Candidate = {
   portfolio: string;
   summary: string;
   skills: string;
+  profession?: string;
 };
 export type Passport = { id: string; score: number; generatedAt: string };
 export type AppState = {
@@ -24,6 +26,7 @@ export type AppState = {
   milestone: number;
   demo: boolean;
   employer: boolean;
+  referrals?: string[];
   invoice: { client: string; description: string; hours: number; rate: number; currency: string };
 };
 export const STORAGE_KEY = "bridgepath-ai-v1";
@@ -281,14 +284,100 @@ export const listings = [
     tag: "Data careers & interviews",
     monogram: "LB",
   },
+  {
+    id: "hire-4",
+    type: "Hiring Partners",
+    name: "Registered Nurse (Bridging Track)",
+    organization: "Aga Khan Health Services",
+    location: "Nairobi · On-site",
+    category: "Healthcare",
+    skills: ["Patient care", "Triage", "Infection control"],
+    detail: "$700–1,000 / month",
+    tag: "Licensure support",
+    monogram: "ak",
+  },
+  {
+    id: "hire-5",
+    type: "Hiring Partners",
+    name: "Site Engineer",
+    organization: "BuildRight Africa",
+    location: "Kigali · On-site",
+    category: "Engineering & Construction",
+    skills: ["AutoCAD", "Site safety", "Estimating"],
+    detail: "$900–1,300 / month",
+    tag: "Skills-first employer",
+    monogram: "br",
+  },
+  {
+    id: "hire-6",
+    type: "Hiring Partners",
+    name: "Finance & Admin Officer",
+    organization: "Impact Africa",
+    location: "Global · Remote",
+    category: "Finance & Administration",
+    skills: ["Bookkeeping", "Excel", "Payroll"],
+    detail: "$15–22 / hour",
+    tag: "Remote friendly",
+    monogram: "ia",
+  },
+  {
+    id: "hire-7",
+    type: "Hiring Partners",
+    name: "Mathematics Teacher",
+    organization: "Open Futures Schools",
+    location: "Kampala · On-site",
+    category: "Education",
+    skills: ["Lesson planning", "Classroom management", "Assessment"],
+    detail: "$500–750 / month",
+    tag: "Inclusive hiring",
+    monogram: "of",
+  },
+  {
+    id: "return-4",
+    type: "Returnships",
+    name: "Hospitality Operations Returnship",
+    organization: "Sarova Hotels",
+    location: "Nairobi · On-site",
+    category: "Hospitality",
+    skills: ["Customer service", "Food safety", "Inventory"],
+    detail: "6 weeks · Paid $500/month",
+    tag: "Trial → supervisor pathway",
+    monogram: "sh",
+  },
+  {
+    id: "return-5",
+    type: "Returnships",
+    name: "Clinical Support Returnship",
+    organization: "Amref Health Africa",
+    location: "Nairobi · Hybrid",
+    category: "Healthcare",
+    skills: ["Patient care", "Medical records", "Communication"],
+    detail: "10 weeks · Paid $550/month",
+    tag: "Trial → clinical pathway",
+    monogram: "am",
+  },
+  {
+    id: "mentor-3",
+    type: "Mentors",
+    name: "Grace Mutua",
+    organization: "Supply Chain Lead · Twiga Foods",
+    location: "Nairobi · Online",
+    category: "Operations & Supply Chain",
+    skills: ["Procurement", "Inventory control", "Excel"],
+    detail: "2 sessions / month · Volunteer",
+    tag: "Logistics careers",
+    monogram: "GM",
+  },
 ];
 export function invoiceTotal(hours: number, rate: number) {
   return Math.max(0, hours) * Math.max(0, rate);
 }
 export function equivalence(candidate: Candidate) {
   const field = candidate.role.toLowerCase();
-  if (/engineer|developer|software/.test(field))
-    return "Computer science / software engineering competency pathway";
-  if (/data|analyst/.test(field)) return "Data analytics competency pathway";
-  return `${candidate.role || "Professional"} competency pathway`;
+  if (!candidate.profession) {
+    if (/developer|software/.test(field))
+      return "Computer science / software engineering competency pathway";
+    if (/data|analyst/.test(field)) return "Data analytics competency pathway";
+  }
+  return professionDetails[professionFor(candidate.role, candidate.profession)].pathway;
 }

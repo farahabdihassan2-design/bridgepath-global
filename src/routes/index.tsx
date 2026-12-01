@@ -22,13 +22,13 @@ import heroAsset from "@/assets/bridgepath-team.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "BridgePath | Unlocking displaced talent" },
+      { title: "BridgePath | Pathways for global talent" },
       {
         name: "description",
         content:
           "Turn skills into opportunity with a skill passport, legal and financial readiness, paid returnships and industry mentors.",
       },
-      { property: "og:title", content: "BridgePath | Unlocking displaced talent" },
+      { property: "og:title", content: "BridgePath | Pathways for global talent" },
       {
         property: "og:description",
         content: "Three connected pathways. One future without borders.",

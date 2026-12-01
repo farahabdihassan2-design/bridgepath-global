@@ -14,6 +14,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useBridgePath } from "@/components/bridgepath/state";
 import { PageHeading, SectionLabel } from "@/components/bridgepath/shared";
+import { SupportProgramsDialog } from "@/components/bridgepath/support-programs";
+import { professions, professionFor, professionDetails } from "@/lib/professions";
 import {
   competencyScore,
   equivalence,
@@ -51,6 +53,8 @@ function SkillPassport() {
   const candidate = state.candidate;
   const eligible = stipendEligible(state.answers);
   const answered = state.answers.filter(Boolean).length;
+  const profession = professionFor(candidate.role, candidate.profession);
+  const details = professionDetails[profession];
   function update<K extends keyof Candidate>(key: K, value: Candidate[K]) {
     setState((s) => ({
       ...s,
@@ -116,8 +120,20 @@ function SkillPassport() {
                   required
                   value={candidate.role}
                   onChange={(e) => update("role", e.target.value)}
-                  placeholder="e.g. Software Engineer"
+                  placeholder="e.g. Software Engineer, Nurse, Chef"
                 />
+              </label>
+              <label className="field">
+                Profession
+                <select
+                  value={profession}
+                  onChange={(e) => update("profession", e.target.value)}
+                >
+                  {professions.map((p) => (
+                    <option key={p}>{p}</option>
+                  ))}
+                </select>
+                <small>e.g. {details.sampleRoles}</small>
               </label>
               <label className="field">
                 Years of experience
@@ -190,7 +206,7 @@ function SkillPassport() {
                   required
                   value={candidate.skills}
                   onChange={(e) => update("skills", e.target.value)}
-                  placeholder="React, Python, SQL, Project Management…"
+                  placeholder={`${details.sampleSkills}…`}
                 />
                 <small>Separate your skills with commas.</small>
               </label>
@@ -373,10 +389,11 @@ function SkillPassport() {
                       Bridging Stipend & Exam Waiver recommendation
                     </strong>
                     <p>
-                      Recommended: accessible web development and SQL security micro-certifications.
+                      Recommended for {profession}: {details.recommendation}.
                       Your assessment supports referral to a bridging support program; funding and
                       fee waivers depend on partner eligibility and availability.
                     </p>
+                    <SupportProgramsDialog profession={profession} />
                   </div>
                 )}
                 {submitted && !eligible && (

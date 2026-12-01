@@ -55,9 +55,10 @@ describe("BridgePath rules", () => {
     expect(readiness(demoState)).toEqual({ skills: 88, access: 37.5, network: 55, overall: 62 });
   });
   it("keeps paid returnships in the specified 4–12 week range", () => {
-    expect(
-      listings.filter((l) => l.type === "Returnships").map((l) => Number(l.detail.split(" ")[0])),
-    ).toEqual([8, 12, 4]);
+    const weeks = listings
+      .filter((l) => l.type === "Returnships")
+      .map((l) => Number(l.detail.split(" ")[0]));
+    expect(weeks.every((w) => w >= 4 && w <= 12)).toBe(true);
   });
   it("calculates an invoice from actual hours and rate", () => {
     expect(invoiceTotal(40, 25)).toBe(1000);

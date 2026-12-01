@@ -129,7 +129,7 @@ function Marketplace() {
         <label className="field">
           Professional field
           <select value={category} onChange={(e) => setCategory(e.target.value)}>
-            {["All fields", "Technology", "Data & Analytics", "Operations"].map((v) => (
+            {["All fields", "Technology", "Data & Analytics", "Operations", "Operations & Supply Chain", "Healthcare", "Engineering & Construction", "Finance & Administration", "Education", "Hospitality"].map((v) => (
               <option key={v}>{v}</option>
             ))}
           </select>
