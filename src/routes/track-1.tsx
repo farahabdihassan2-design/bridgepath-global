@@ -16,11 +16,11 @@ import { useBridgePath } from "@/components/bridgepath/state";
 import { PageHeading, SectionLabel } from "@/components/bridgepath/shared";
 import { SupportProgramsDialog } from "@/components/bridgepath/support-programs";
 import { professions, professionFor, professionDetails } from "@/lib/professions";
+import { quizFor } from "@/lib/assessments";
 import {
   competencyScore,
   equivalence,
   skillList,
-  quiz,
   quizScore,
   stipendEligible,
   documentStatuses,
@@ -51,9 +51,11 @@ function SkillPassport() {
   const { state, setState } = useBridgePath();
   const [submitted, setSubmitted] = useState(false);
   const candidate = state.candidate;
-  const eligible = stipendEligible(state.answers);
   const answered = state.answers.filter(Boolean).length;
   const profession = professionFor(candidate.role, candidate.profession);
+  const assessment = quizFor(candidate.role, candidate.profession);
+  const score = quizScore(state.answers, assessment);
+  const eligible = stipendEligible(state.answers, assessment);
   const details = professionDetails[profession];
   function update<K extends keyof Candidate>(key: K, value: Candidate[K]) {
     setState((s) => ({
@@ -81,7 +83,7 @@ function SkillPassport() {
   }
   async function copy() {
     if (!state.passport) return;
-    const text = `BridgePath — Skill Passport\n${candidate.name} | ${candidate.role}\nVerification ID: ${state.passport.id}\nIndicative competency score: ${state.passport.score}/100\nSkills: ${candidate.skills}\nCredential pathway: ${equivalence(candidate)}\nMicro-assessment: ${quizScore(state.answers)}/3\nSelf-reported skills record — not accredited credential verification.`;
+    const text = `BridgePath — Skill Passport\n${candidate.name} | ${candidate.role}\nVerification ID: ${state.passport.id}\nIndicative competency score: ${state.passport.score}/100\nSkills: ${candidate.skills}\nCredential pathway: ${equivalence(candidate)}\nMicro-assessment: ${score}/3\nSelf-reported skills record — not accredited credential verification.`;
     try {
       await navigator.clipboard.writeText(text);
       toast.success("Skill passport copied");
@@ -125,10 +127,7 @@ function SkillPassport() {
               </label>
               <label className="field">
                 Profession
-                <select
-                  value={profession}
-                  onChange={(e) => update("profession", e.target.value)}
-                >
+                <select value={profession} onChange={(e) => update("profession", e.target.value)}>
                   {professions.map((p) => (
                     <option key={p}>{p}</option>
                   ))}
@@ -326,8 +325,9 @@ function SkillPassport() {
             <SectionLabel>02 / Micro-assessment</SectionLabel>
             <h2>Put your skills into practice</h2>
             <p className="section-subtitle">
-              A 3-question digital-work fundamentals check. Score at least 2/3 to unlock a bridging
-              recommendation.
+              A 3-question{" "}
+              {profession === "Technology & Software" ? "digital-work" : profession.toLowerCase()}{" "}
+              fundamentals check. Score at least 2/3 to unlock a bridging recommendation.
             </p>
             {!state.passport ? (
               <div className="muted-note">Generate your passport to begin the assessment.</div>
@@ -336,10 +336,14 @@ function SkillPassport() {
                 <div className="progress-heading">
                   <span>{answered} of 3 answered</span>
                   <strong>
-                    {submitted ? `${quizScore(state.answers)}/3 correct` : "Digital foundations"}
+                    {submitted
+                      ? `${score}/3 correct`
+                      : profession === "Technology & Software"
+                        ? "Digital foundations"
+                        : "Professional foundations"}
                   </strong>
                 </div>
-                {quiz.map((q, i) => (
+                {assessment.map((q, i) => (
                   <div className="quiz-question" key={q.question}>
                     <h3>
                       {i + 1}. {q.question}
@@ -389,17 +393,17 @@ function SkillPassport() {
                       Bridging Stipend & Exam Waiver recommendation
                     </strong>
                     <p>
-                      Recommended for {profession}: {details.recommendation}.
-                      Your assessment supports referral to a bridging support program; funding and
-                      fee waivers depend on partner eligibility and availability.
+                      Recommended for {profession}: {details.recommendation}. Your assessment
+                      supports referral to a bridging support program; funding and fee waivers
+                      depend on partner eligibility and availability.
                     </p>
                     <SupportProgramsDialog profession={profession} />
                   </div>
                 )}
                 {submitted && !eligible && (
                   <p className="muted-note mt-4">
-                    You scored {quizScore(state.answers)}/3. Review version control, secure database
-                    queries and accessible forms, then try again.
+                    You scored {score}/3. Review the {profession.toLowerCase()} fundamentals above,
+                    then try again.
                   </p>
                 )}
               </>

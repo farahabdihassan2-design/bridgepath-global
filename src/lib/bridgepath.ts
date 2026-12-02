@@ -1,4 +1,5 @@
 import { professionDetails, professionFor } from "./professions";
+import { technologyQuiz, type Question } from "./assessments";
 export type Candidate = {
   name: string;
   role: string;
@@ -119,31 +120,15 @@ export const demoState: AppState = {
 };
 export const legalIds = ["identity", "status", "permit", "agreement"];
 export const paymentIds = ["bank", "payout", "tax", "invoice"];
-export const quiz = [
-  {
-    question: "What enables a team to track and safely merge changes to a shared project?",
-    options: ["Version control", "A shared password", "Deleting old files"],
-    correct: "Version control",
-  },
-  {
-    question: "Which practice protects a database from SQL injection?",
-    options: ["Longer table names", "Parameterized queries", "Public database access"],
-    correct: "Parameterized queries",
-  },
-  {
-    question: "What makes a web form usable with assistive technology?",
-    options: ["Color-only instructions", "Placeholder-only fields", "Accessible labels"],
-    correct: "Accessible labels",
-  },
-];
-export function quizScore(answers: string[]) {
-  return quiz.reduce(
+export const quiz = technologyQuiz;
+export function quizScore(answers: string[], questions: Question[] = quiz) {
+  return questions.reduce(
     (score, question, index) => score + (answers[index] === question.correct ? 1 : 0),
     0,
   );
 }
-export function stipendEligible(answers: string[]) {
-  return answers.length === 3 && answers.every(Boolean) && quizScore(answers) >= 2;
+export function stipendEligible(answers: string[], questions: Question[] = quiz) {
+  return answers.length === 3 && answers.every(Boolean) && quizScore(answers, questions) >= 2;
 }
 export function skillList(skills: string) {
   return skills

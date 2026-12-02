@@ -31,8 +31,9 @@ export function SupportProgramsDialog({ profession }: { profession: Profession }
         <DialogHeader>
           <DialogTitle>Learning institutions & support programs</DialogTitle>
           <DialogDescription>
-            Bridging cohorts, stipends and exam fee waivers matched to your profession. Funding and
-            fee waivers depend on partner eligibility and availability.
+            Illustrative programs, not verified partner offerings. Funding and fee waivers depend on
+            provider eligibility and availability. Referral interest is saved on this device; no
+            request is sent to an institution.
           </DialogDescription>
         </DialogHeader>
         <div className="form-grid">

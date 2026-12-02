@@ -15,7 +15,8 @@ import { Button } from "@/components/ui/button";
 import { PageHeading, ProgressBar, SectionLabel } from "@/components/bridgepath/shared";
 import { useBridgePath } from "@/components/bridgepath/state";
 import { legalIds, paymentIds, completion, invoiceTotal } from "@/lib/bridgepath";
-import { guidance, regionalResources } from "@/lib/guidance";
+import { CountrySelector } from "@/components/bridgepath/country-selector";
+import { workGuidance, workPathways } from "@/lib/work-guidance";
 export const Route = createFileRoute("/track-2")({
   head: () => ({
     meta: [
@@ -40,11 +41,13 @@ function LegalHub() {
   const { state, setState } = useBridgePath();
   const [tab, setTab] = useState("legal");
   const [preview, setPreview] = useState(false);
-  const t = guidance[state.language] ?? guidance["English"];
-  if (!t) return null;
+  const {
+    guidance: t,
+    resource,
+    pathwayNote,
+  } = workGuidance(state.region, state.pathway, state.language);
   const legalProgress = completion(state.legal, legalIds);
   const paymentProgress = completion(state.payment, paymentIds);
-  const resource = regionalResources[state.region] ?? regionalResources["Kenya"];
   const rtl = state.language === "Arabic";
   function toggle(id: string, kind: "legal" | "payment") {
     setState((s) => ({
@@ -56,12 +59,6 @@ function LegalHub() {
     setState((s) => ({ ...s, [key]: value, legal: [], payment: [] }));
     toast.info("Checklist reset for your new work pathway or region.");
   }
-  const pathwayNote =
-    state.pathway === "Remote Global Contracting"
-      ? "Cross-border contracts may involve both your residence-country rules and your client’s country rules. Confirm the contract classification and payout access."
-      : state.pathway === "Paid Returnship Trial"
-        ? "Paid trials still require valid work authorization. Agree on pay, supervision, duration and transparent conversion criteria before the start date."
-        : "Formal employment requires a status-specific right-to-work check. Confirm any local permit or professional licensing needs before onboarding.";
   return (
     <main className="main-container">
       <PageHeading
@@ -94,21 +91,12 @@ function LegalHub() {
         <label className="field">
           Work pathway
           <select value={state.pathway} onChange={(e) => scope("pathway", e.target.value)}>
-            {["Local Formal Employment", "Remote Global Contracting", "Paid Returnship Trial"].map(
-              (v) => (
-                <option key={v}>{v}</option>
-              ),
-            )}
-          </select>
-        </label>
-        <label className="field">
-          Region
-          <select value={state.region} onChange={(e) => scope("region", e.target.value)}>
-            {Object.keys(regionalResources).map((v) => (
+            {workPathways.map((v) => (
               <option key={v}>{v}</option>
             ))}
           </select>
         </label>
+        <CountrySelector value={state.region} onChange={(region) => scope("region", region)} />
         <div className="chip self-end mb-2">
           <Globe2 size={13} />
           Your language preference is saved
@@ -135,7 +123,7 @@ function LegalHub() {
       </div>
       <div className="workspace-grid">
         <section
-          className={`workspace-section ${tab === "payment" ? "" : "no-print"}`}
+          className={`workspace-section min-w-0 ${tab === "payment" ? "" : "no-print"}`}
           dir={rtl ? "rtl" : "ltr"}
           lang={
             rtl
@@ -202,7 +190,7 @@ function LegalHub() {
             <span>{t.caution}</span>
           </div>
         </section>
-        <div className="stack">
+        <div className="stack min-w-0">
           {tab === "payment" ? (
             <section className="workspace-section">
               <SectionLabel>Contractor invoice generator</SectionLabel>
@@ -364,11 +352,13 @@ function LegalHub() {
                 <Globe2 size={23} />
               </div>
               <h2>{state.pathway}</h2>
-              <p className="section-subtitle">
-                {state.region} · {pathwayNote}
-              </p>
+              <p className="section-subtitle">{pathwayNote}</p>
               {resource && (
-                <Button variant="outline" asChild>
+                <Button
+                  variant="outline"
+                  className="h-auto min-h-9 max-w-full whitespace-normal text-left"
+                  asChild
+                >
                   <a href={resource.url} target="_blank" rel="noopener noreferrer">
                     {resource.name}
                     <ArrowUpRight />

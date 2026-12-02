@@ -38,3 +38,6 @@ use the editor.
 - Treat passport scores, credential mapping, legal guidance, listings and cohort numbers as simulations, not external verification or live services; the prototype has no external verification or partner integration.
 - Use separate TanStack content routes for each track and dashboard, with a shared root navigation and page-specific metadata; all named destinations must open directly.
 - Preserve the existing storage key and legacy document values; normalize expanded document statuses through the shared pure mapping so old saved profiles and all existing calculations remain compatible.
+- Keep the UN member/observer country catalog and localized country/pathway guidance in browser-safe pure modules; preserve stored region labels and use general resources rather than inventing country-specific legal rules.
+- Keep profession assessment selection and scoring shared across passport views and exports; preserve default technology answers for legacy profiles and the demo.
+- Store support-program interest in the shared device-local state and label illustrative programs and unsent referrals clearly; no institutional integration is available.
