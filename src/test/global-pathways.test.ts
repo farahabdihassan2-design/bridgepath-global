@@ -29,7 +29,7 @@ describe("Global country and pathway rules", () => {
       }
     }
     expect(workGuidance("Kenya", "Local Formal Employment").resource.url).toBe(
-      "https://refugee.go.ke/",
+      "https://fns.immigration.go.ke/",
     );
   });
   it("changes guidance with all three pathways and the selected jurisdiction", () => {

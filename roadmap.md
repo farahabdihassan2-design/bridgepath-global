@@ -19,3 +19,8 @@
 - [x] Finish searchable global country selection and country/pathway-specific guidance.
 - [x] Verify all-profession assessments, sample pathways and support-program referrals.
 - [x] Run rule tests and desktop/mobile workflows while preserving saved state and demo results.
+
+- [x] Add synchronized searchable languages with the six UN languages first.
+- [x] Add the ISO 4217 currency catalog and searchable country location filter.
+- [x] Update country-scoped compliance and official work-authorization resources.
+- [x] Verify global selectors, saved preferences, invoice and location flows.

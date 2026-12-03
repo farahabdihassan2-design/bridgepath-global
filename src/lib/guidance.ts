@@ -1,3 +1,4 @@
+import { additionalUnGuidance } from "./guidance-un";
 export type Guidance = {
   heading: string;
   intro: string;
@@ -11,6 +12,7 @@ export type Guidance = {
   progress: string;
 };
 export const guidance: Record<string, Guidance> = {
+  ...additionalUnGuidance,
   English: {
     heading: "Move forward with clarity.",
     intro:
@@ -58,7 +60,7 @@ export const guidance: Record<string, Guidance> = {
     complianceSteps: [
       [
         "Verify the specific right to work",
-        "Check current authorization and expiry with the candidate’s consent. Refugee status is not a universal work permit.",
+        "With the candidate’s consent, verify work authorization and expiry, visa or residency eligibility, and applicable professional licensing procedures with the selected country’s competent labor and immigration authorities.",
       ],
       [
         "Use skills-first selection",
@@ -116,7 +118,7 @@ export const guidance: Record<string, Guidance> = {
     complianceSteps: [
       [
         "التحقق من حق العمل المحدد",
-        "تحقق من التصريح وتاريخ انتهائه بموافقة المرشح. صفة اللاجئ ليست تصريح عمل عاماً.",
+        "بموافقة المرشح، تحقق من تصريح العمل وصلاحيته وأهلية التأشيرة أو الإقامة وإجراءات الترخيص المهني لدى سلطات العمل والهجرة المختصة في البلد المحدد.",
       ],
       [
         "اختيار قائم على المهارات",
@@ -180,7 +182,7 @@ export const guidance: Record<string, Guidance> = {
     complianceSteps: [
       [
         "Vérifier le droit au travail",
-        "Contrôlez l’autorisation et son expiration avec le consentement du candidat. Le statut de réfugié n’est pas un permis universel.",
+        "Avec le consentement du candidat, vérifiez l’autorisation de travail, sa validité, l’éligibilité au visa ou au séjour et les procédures de licence professionnelle auprès des autorités du travail et de l’immigration du pays sélectionné.",
       ],
       [
         "Recruter selon les compétences",
@@ -220,7 +222,7 @@ export const guidance: Record<string, Guidance> = {
     complianceSteps: [
       [
         "核实具体工作权利",
-        "经候选人同意，核查当前工作许可及有效期。难民身份并不等于通用工作许可。",
+        "经候选人同意，向所选国家的劳动与移民主管机构核实工作许可及有效期、签证或居留资格以及职业执照办理程序。",
       ],
       ["采用技能优先的选拔方式", "评估与岗位相关的能力及合理便利措施，而非国籍或仅限当地的资历。"],
       [
@@ -278,7 +280,7 @@ export const guidance: Record<string, Guidance> = {
     complianceSteps: [
       [
         "Thibitisha haki maalum ya kufanya kazi",
-        "Angalia ruhusa na tarehe ya mwisho kwa idhini ya mgombea. Hadhi ya ukimbizi si kibali cha kazi kila mahali.",
+        "Kwa idhini ya mgombea, thibitisha ruhusa ya kazi na muda wake, ustahiki wa visa au makazi na taratibu za leseni za kitaaluma na mamlaka za kazi na uhamiaji za nchi iliyochaguliwa.",
       ],
       [
         "Chagua kwa kuzingatia ujuzi",
@@ -298,18 +300,63 @@ export const guidance: Record<string, Guidance> = {
   },
 };
 export const regionalResources: Record<string, { name: string; url: string }> = {
-  Kenya: { name: "Kenya Department of Refugee Services", url: "https://refugee.go.ke/" },
-  Uganda: { name: "Uganda Office of the Prime Minister", url: "https://opm.go.ug/" },
+  Kenya: { name: "Kenya Immigration — permits and passes", url: "https://fns.immigration.go.ke/" },
+  Uganda: { name: "Uganda Immigration — permits", url: "https://www.immigration.go.ug/" },
   Rwanda: {
-    name: "Rwanda Ministry in Charge of Emergency Management",
-    url: "https://www.minema.gov.rw/",
+    name: "Rwanda Directorate General of Immigration and Emigration",
+    url: "https://www.migration.gov.rw/",
   },
   Germany: {
-    name: "Germany Federal Office for Migration and Refugees",
-    url: "https://www.bamf.de/EN/",
+    name: "Germany — official skilled-work and visa guidance",
+    url: "https://www.make-it-in-germany.com/en/",
   },
   "Global / Remote": {
-    name: "UNHCR Help — country-specific support",
-    url: "https://help.unhcr.org/",
+    name: "Find official authorities for your residence and client countries",
+    url: "https://www.google.com/search?q=official+government+work+permit+labor+authority+country+of+residence",
   },
+  Canada: {
+    name: "Canada — work permits",
+    url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html",
+  },
+  "United Kingdom": {
+    name: "United Kingdom — work visas",
+    url: "https://www.gov.uk/browse/visas-immigration/work-visas",
+  },
+  "United States": {
+    name: "United States — working in the United States",
+    url: "https://www.uscis.gov/working-in-the-united-states",
+  },
+  Australia: {
+    name: "Australia — working visas",
+    url: "https://immi.homeaffairs.gov.au/visas/working-in-australia",
+  },
+  "New Zealand": {
+    name: "New Zealand — immigration and work visas",
+    url: "https://www.immigration.govt.nz/",
+  },
+  France: { name: "France — official visa procedures", url: "https://france-visas.gouv.fr/en/" },
+  Spain: {
+    name: "Spain — migration and residence procedures",
+    url: "https://www.inclusion.gob.es/web/migraciones/",
+  },
+  Japan: { name: "Japan — Immigration Services Agency", url: "https://www.moj.go.jp/isa/" },
+  Singapore: {
+    name: "Singapore — work passes and permits",
+    url: "https://www.mom.gov.sg/passes-and-permits",
+  },
+  India: { name: "India — official visa services", url: "https://indianvisaonline.gov.in/" },
+  "South Africa": {
+    name: "South Africa — Department of Home Affairs",
+    url: "https://www.dha.gov.za/",
+  },
+  "United Arab Emirates": {
+    name: "United Arab Emirates — work permits",
+    url: "https://www.mohre.gov.ae/",
+  },
+  Brazil: {
+    name: "Brazil — Ministry of Labor and Employment",
+    url: "https://www.gov.br/trabalho-e-emprego/pt-br",
+  },
+  China: { name: "China — National Immigration Administration", url: "https://en.nia.gov.cn/" },
+  Russia: { name: "Russia — Ministry of Internal Affairs", url: "https://мвд.рф/" },
 };

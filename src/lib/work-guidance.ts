@@ -32,6 +32,16 @@ const notes: Record<string, [string, string, string]> = {
     "请确认居住地的自雇权利与税务居民身份、客户所在国的合同要求、跨境收款渠道及服务所需执照。远程工作不会自动免除工作许可义务。",
     "请确认有薪试岗许可、劳动保护及职业执照要求，并书面约定报酬、监督、试岗期限与转正标准；永久职位并无保证。",
   ],
+  Russian: [
+    "До начала работы уточните право на проживание и работу, трудовые условия, регистрацию налогов с зарплаты и профессиональные лицензии у компетентных органов.",
+    "Уточните право на самозанятость, налоговое резидентство, требования страны клиента, трансграничные выплаты и лицензии. Удалённая работа не отменяет разрешительные требования.",
+    "Уточните разрешение на оплачиваемую пробную работу, трудовые гарантии и лицензии. Письменно согласуйте оплату, надзор, длительность и критерии перехода; постоянное место не гарантировано.",
+  ],
+  Spanish: [
+    "Antes de incorporarte, confirma residencia y autorización de trabajo, condiciones laborales, registro fiscal de nómina y licencias profesionales con las autoridades competentes.",
+    "Confirma el derecho al trabajo autónomo, residencia fiscal, requisitos contractuales del país del cliente, pagos transfronterizos y licencias. El trabajo remoto no elimina las obligaciones de autorización.",
+    "Confirma la autorización para una prueba remunerada, protección laboral y licencias. Acuerda por escrito remuneración, supervisión, duración y criterios de incorporación; un puesto permanente no está garantizado.",
+  ],
 };
 const globalScope: Record<string, string> = {
   English: "Your residence country and your client’s country",
@@ -39,6 +49,8 @@ const globalScope: Record<string, string> = {
   French: "Votre pays de résidence et le pays du client",
   Swahili: "Nchi unakoishi na nchi ya mteja",
   Chinese: "您的居住国与客户所在国",
+  Russian: "Страна проживания и страна клиента",
+  Spanish: "Tu país de residencia y el país del cliente",
 };
 
 export function workGuidance(region: string, pathway: string, language = "English") {
@@ -56,18 +68,12 @@ export function workGuidance(region: string, pathway: string, language = "Englis
     ...t,
     complianceSteps: t.complianceSteps.map(([title, description], i) => [
       title,
-      i === 0 || i === 2 ? `${description} ${pathwayNote}` : `${description} (${jurisdiction})`,
+      i === 0 || i === 2 ? `${description} ${pathwayNote}` : `${jurisdiction} · ${description}`,
     ]),
   };
-  const resource =
-    pathway === "Remote Global Contracting"
-      ? {
-          name: `${region} — tax administration resources`,
-          url: "https://www.oecd.org/en/topics/tax-administration.html",
-        }
-      : (regionalResources[region] ?? {
-          name: `${region} — country support & work-authorization resources`,
-          url: "https://help.unhcr.org/",
-        });
+  const resource = regionalResources[region] ?? {
+    name: `${region} — find official labor & work-permit authorities`,
+    url: `https://www.google.com/search?q=${encodeURIComponent(`${region} official government labor ministry immigration work permit procedures`)}`,
+  };
   return { guidance: scoped, pathwayNote, resource };
 }

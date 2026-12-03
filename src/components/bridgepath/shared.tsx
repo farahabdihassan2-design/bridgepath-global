@@ -16,6 +16,7 @@ import {
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useBridgePath } from "./state";
+import { LanguageSelector } from "./language-selector";
 export const navigation = [
   { to: "/" as const, title: "Overview", icon: RouteIcon },
   { to: "/track-1" as const, title: "Skill Passport", icon: Fingerprint },
@@ -64,6 +65,9 @@ export function Header() {
             ))}
           </nav>
           <div className="header-actions">
+            <div className="hidden md:block">
+              <LanguageSelector compact />
+            </div>
             <Button onClick={loadDemo} size="sm" className="demo-button">
               <Sparkles />
               Load Judge Demo
@@ -81,6 +85,7 @@ export function Header() {
         </div>
         {open && (
           <nav className="mobile-nav" aria-label="Mobile navigation">
+            <LanguageSelector />
             {navigation.map((n) => (
               <Link
                 key={n.to}

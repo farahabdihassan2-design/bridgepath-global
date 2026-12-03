@@ -41,3 +41,5 @@ use the editor.
 - Keep the UN member/observer country catalog and localized country/pathway guidance in browser-safe pure modules; preserve stored region labels and use general resources rather than inventing country-specific legal rules.
 - Keep profession assessment selection and scoring shared across passport views and exports; preserve default technology answers for legacy profiles and the demo.
 - Store support-program interest in the shared device-local state and label illustrative programs and unsent referrals clearly; no institutional integration is available.
+- Share grouped searchable selectors and static language/ISO currency catalogs across screens; keep stored values stable and show English fallback explicitly for untranslated languages.
+- Resolve work resources through curated official labor/immigration links with a clearly labeled country-specific authority search fallback; never present search results as verified legal guidance.

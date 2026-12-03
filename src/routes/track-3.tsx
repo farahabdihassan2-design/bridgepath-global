@@ -17,6 +17,8 @@ import { Button } from "@/components/ui/button";
 import { PageHeading, EmptyPassport } from "@/components/bridgepath/shared";
 import { useBridgePath } from "@/components/bridgepath/state";
 import { listings, matchScore } from "@/lib/bridgepath";
+import { SearchSelector } from "@/components/bridgepath/search-selector";
+import { locationOptions, matchesLocation } from "@/lib/locations";
 export const Route = createFileRoute("/track-3")({
   head: () => ({
     meta: [
@@ -49,10 +51,7 @@ function Marketplace() {
       (l) =>
         l.type === tab &&
         (category === "All fields" || l.category === category) &&
-        (location === "All locations" ||
-          (location === "Remote / Online"
-            ? /Remote|Online/.test(l.location)
-            : l.location.includes("Nairobi"))) &&
+        matchesLocation(l.location, location) &&
         `${l.name} ${l.organization} ${l.skills.join(" ")}`
           .toLowerCase()
           .includes(search.toLowerCase()),
@@ -129,19 +128,29 @@ function Marketplace() {
         <label className="field">
           Professional field
           <select value={category} onChange={(e) => setCategory(e.target.value)}>
-            {["All fields", "Technology", "Data & Analytics", "Operations", "Operations & Supply Chain", "Healthcare", "Engineering & Construction", "Finance & Administration", "Education", "Hospitality"].map((v) => (
+            {[
+              "All fields",
+              "Technology",
+              "Data & Analytics",
+              "Operations",
+              "Operations & Supply Chain",
+              "Healthcare",
+              "Engineering & Construction",
+              "Finance & Administration",
+              "Education",
+              "Hospitality",
+            ].map((v) => (
               <option key={v}>{v}</option>
             ))}
           </select>
         </label>
-        <label className="field">
-          Location
-          <select value={location} onChange={(e) => setLocation(e.target.value)}>
-            {["All locations", "Nairobi", "Remote / Online"].map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
-        </label>
+        <SearchSelector
+          label="Location"
+          value={location}
+          onChange={setLocation}
+          groups={[{ options: locationOptions }]}
+          searchLabel="Search locations…"
+        />
       </div>
       <div className="flex items-center justify-between mb-4 gap-3">
         <span className="muted-note">

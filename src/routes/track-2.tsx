@@ -17,6 +17,11 @@ import { useBridgePath } from "@/components/bridgepath/state";
 import { legalIds, paymentIds, completion, invoiceTotal } from "@/lib/bridgepath";
 import { CountrySelector } from "@/components/bridgepath/country-selector";
 import { workGuidance, workPathways } from "@/lib/work-guidance";
+import { LanguageSelector } from "@/components/bridgepath/language-selector";
+import { SearchSelector } from "@/components/bridgepath/search-selector";
+import { currencyOptions } from "@/lib/currencies";
+import { languageOptions } from "@/lib/languages";
+import { guidance } from "@/lib/guidance";
 export const Route = createFileRoute("/track-2")({
   head: () => ({
     meta: [
@@ -29,7 +34,8 @@ export const Route = createFileRoute("/track-2")({
       { property: "og:title", content: "Legal & Payment Hub | BridgePath" },
       {
         property: "og:description",
-        content: "Navigate a new work system with practical guidance in five languages.",
+        content:
+          "Navigate global work systems with multilingual guidance, country resources and ISO currency invoice previews.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -48,7 +54,9 @@ function LegalHub() {
   } = workGuidance(state.region, state.pathway, state.language);
   const legalProgress = completion(state.legal, legalIds);
   const paymentProgress = completion(state.payment, paymentIds);
-  const rtl = state.language === "Arabic";
+  const translated = Boolean(guidance[state.language]);
+  const language = languageOptions.find((option) => option.value === state.language);
+  const rtl = translated && language?.rtl;
   function toggle(id: string, kind: "legal" | "payment") {
     setState((s) => ({
       ...s,
@@ -66,26 +74,7 @@ function LegalHub() {
         title={t.heading}
         description={t.intro}
       >
-        <div className="language-toggle" aria-label="Guidance language">
-          {["English", "Arabic", "French", "Swahili", "Chinese"].map((language) => (
-            <Button
-              key={language}
-              variant="ghost"
-              size="sm"
-              aria-pressed={state.language === language}
-              className={state.language === language ? "selected" : ""}
-              onClick={() => setState((s) => ({ ...s, language }))}
-            >
-              {language === "Arabic"
-                ? "العربية"
-                : language === "French"
-                  ? "Français"
-                  : language === "Chinese"
-                    ? "中文"
-                    : language}
-            </Button>
-          ))}
-        </div>
+        <LanguageSelector />
       </PageHeading>
       <div className="toolbar no-print">
         <label className="field">
@@ -102,6 +91,12 @@ function LegalHub() {
           Your language preference is saved
         </div>
       </div>
+      {!translated && (
+        <p className="muted-note mb-4">
+          {state.language} preference saved. Guidance is currently available in English for this
+          language.
+        </p>
+      )}
       <div className="tab-bar no-print" role="tablist" aria-label="Readiness tools">
         {[
           { id: "legal", label: t.legal, icon: ShieldCheck },
@@ -125,17 +120,7 @@ function LegalHub() {
         <section
           className={`workspace-section min-w-0 ${tab === "payment" ? "" : "no-print"}`}
           dir={rtl ? "rtl" : "ltr"}
-          lang={
-            rtl
-              ? "ar"
-              : state.language === "French"
-                ? "fr"
-                : state.language === "Swahili"
-                  ? "sw"
-                  : state.language === "Chinese"
-                    ? "zh"
-                    : "en"
-          }
+          lang={translated ? (language?.code ?? "en") : "en"}
         >
           <SectionLabel>
             {state.region} / {state.pathway}
@@ -267,22 +252,20 @@ function LegalHub() {
                       }
                     />
                   </label>
-                  <label className="field full">
-                    Currency
-                    <select
+                  <div className="full">
+                    <SearchSelector
+                      label="Currency"
+                      searchLabel="Search currencies…"
+                      groups={[{ options: currencyOptions }]}
                       value={state.invoice.currency}
-                      onChange={(e) =>
+                      onChange={(currency) =>
                         setState((s) => ({
                           ...s,
-                          invoice: { ...s.invoice, currency: e.target.value },
+                          invoice: { ...s.invoice, currency },
                         }))
                       }
-                    >
-                      {["USD", "EUR", "KES", "UGX", "RWF"].map((v) => (
-                        <option key={v}>{v}</option>
-                      ))}
-                    </select>
-                  </label>
+                    />
+                  </div>
                 </div>
                 <Button type="submit" className="mt-5">
                   <FileText />
