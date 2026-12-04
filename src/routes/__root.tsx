@@ -15,6 +15,17 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppProvider } from "@/components/bridgepath/state";
 import { Header, Footer } from "@/components/bridgepath/shared";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthSessionProvider } from "@lovable.dev/lovable-auth-js";
+import { createServerFn } from "@tanstack/react-start";
+import { lovable } from "@/integrations/lovable-client";
+
+const getClientSession = createServerFn({ method: "GET" }).handler(async () => {
+  const { getRequest, setResponseHeader } = await import("@tanstack/react-start/server");
+  const { lovable: server } = await import("@/integrations/lovable.server");
+  setResponseHeader("Cache-Control", "private, no-store");
+  const request = getRequest();
+  return request ? server.auth.getClientSession({ request }) : null;
+});
 
 function NotFoundComponent() {
   return (
@@ -77,6 +88,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  headers: () => ({ "Cache-Control": "private, no-store" }),
+  beforeLoad: async () => ({ session: await getClientSession().catch(() => null) }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -132,16 +145,18 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const { queryClient, session } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AuthSessionProvider client={lovable.auth} session={session}>
       <AppProvider>
         <Header />
         <Outlet />
         <Footer />
         <Toaster position="bottom-right" richColors />
       </AppProvider>
+      </AuthSessionProvider>
     </QueryClientProvider>
   );
 }

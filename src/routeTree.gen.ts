@@ -14,6 +14,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as Track1RouteImport } from './routes/track-1'
 import { Route as Track2RouteImport } from './routes/track-2'
 import { Route as Track3RouteImport } from './routes/track-3'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const Track3Route = Track3RouteImport.update({
   path: '/track-3',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/track-1': typeof Track1Route
   '/track-2': typeof Track2Route
   '/track-3': typeof Track3Route
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/track-1': typeof Track1Route
   '/track-2': typeof Track2Route
   '/track-3': typeof Track3Route
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,22 @@ export interface FileRoutesById {
   '/track-1': typeof Track1Route
   '/track-2': typeof Track2Route
   '/track-3': typeof Track3Route
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/track-1' | '/track-2' | '/track-3'
+  fullPaths:
+    '/' | '/dashboard' | '/track-1' | '/track-2' | '/track-3' | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/track-1' | '/track-2' | '/track-3'
-  id: '__root__' | '/' | '/dashboard' | '/track-1' | '/track-2' | '/track-3'
+  to: '/' | '/dashboard' | '/track-1' | '/track-2' | '/track-3' | '/api/auth/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/track-1'
+    | '/track-2'
+    | '/track-3'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +94,7 @@ export interface RootRouteChildren {
   Track1Route: typeof Track1Route
   Track2Route: typeof Track2Route
   Track3Route: typeof Track3Route
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Track3RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   Track1Route: Track1Route,
   Track2Route: Track2Route,
   Track3Route: Track3Route,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

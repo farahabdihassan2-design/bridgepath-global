@@ -27,3 +27,7 @@
 
 - [x] Refresh dashboard and homepage global impact copy and add a clear homepage impact heading.
 - [x] Replace JSON readiness export with a formatted PDF; verify saved profile data, download, and desktop/mobile layout.
+
+- [ ] Add secure account modal, session-driven navigation, and sign-out while preserving visitor demo.
+- [ ] Create private profile, passport, checklist, and referral tables with owner-only access.
+- [ ] Synchronize signed-in progress, isolate demo/visitor state, and verify saving and account isolation.
