@@ -43,3 +43,4 @@ use the editor.
 - Store support-program interest in the shared device-local state and label illustrative programs and unsent referrals clearly; no institutional integration is available.
 - Share grouped searchable selectors and static language/ISO currency catalogs across screens; keep stored values stable and show English fallback explicitly for untranslated languages.
 - Resolve work resources through curated official labor/immigration links with a clearly labeled country-specific authority search fallback; never present search results as verified legal guidance.
+- Prepare readiness PDFs from shared state in the browser before the download click; this preserves device privacy and mobile download activation, with Unicode rendering fallback for candidate names.

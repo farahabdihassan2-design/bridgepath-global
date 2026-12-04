@@ -21,8 +21,10 @@ import {
   SectionLabel,
 } from "@/components/bridgepath/shared";
 import { useBridgePath } from "@/components/bridgepath/state";
-import { readiness, completion, legalIds, paymentIds, listings } from "@/lib/bridgepath";
+import { readiness, completion, legalIds, paymentIds } from "@/lib/bridgepath";
 import { toast } from "sonner";
+import { useEffect, useState } from "react";
+import { createReadinessReport, deliverReadinessReport } from "@/lib/readiness-report";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
@@ -35,7 +37,7 @@ export const Route = createFileRoute("/dashboard")({
       { property: "og:title", content: "Readiness & Impact Dashboard | BridgePath" },
       {
         property: "og:description",
-        content: "Measure candidate progress and preview skills-first cohort onboarding at scale.",
+        content: "Measure candidate progress and explore illustrative global platform impact.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,43 +48,50 @@ export const Route = createFileRoute("/dashboard")({
 function Dashboard() {
   const { state, setState, loadDemo } = useBridgePath();
   const scores = readiness(state);
-  function exportReport() {
-    const data = {
-      name: state.candidate.name,
-      verificationId: state.passport?.id ?? null,
-      readiness: scores,
-      legal: completion(state.legal, legalIds),
-      payment: completion(state.payment, paymentIds),
-      applications: state.applications.map((id) => listings.find((l) => l.id === id)?.name ?? id),
-      mentors: state.mentors.map((id) => listings.find((l) => l.id === id)?.name ?? id),
-      completedMilestones: state.milestone,
-      disclaimer:
-        "Demonstration. Self-reported data; not accredited verification or legal authorization.",
+  const [report, setReport] = useState<{ state: typeof state; blob: Blob } | null>(null);
+  const [reportError, setReportError] = useState(false);
+  useEffect(() => {
+    let active = true;
+    setReportError(false);
+    createReadinessReport(state)
+      .then((blob) => {
+        if (active) setReport({ state, blob });
+      })
+      .catch(() => {
+        if (active) setReportError(true);
+      });
+    return () => {
+      active = false;
     };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "bridgepath-readiness-report.json";
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success("Readiness report downloaded");
+  }, [state]);
+  function exportReport() {
+    if (!report || report.state !== state) return;
+    void deliverReadinessReport(report.blob).catch(() =>
+      toast.error("The PDF could not be downloaded. Please try again."),
+    );
   }
   return (
     <main className="main-container">
       <PageHeading
-        track="Unified readiness & scalability"
+        track="Global platform impact"
         title={state.employer ? "Potential, at a glance." : "Every step counts."}
         description={
           state.employer
-            ? "A skills-first view of candidate preparation and scalable cohort onboarding."
+            ? "A skills-first view of candidate preparation and global platform impact."
             : "See how your skills, work readiness and professional network come together."
         }
       >
-        <Button variant="outline" onClick={exportReport}>
+        <Button
+          variant="outline"
+          onClick={exportReport}
+          disabled={!report || report.state !== state}
+        >
           <Download />
           Export readiness
         </Button>
+        {reportError && (
+          <p role="alert">The PDF could not be prepared. Please reload to try again.</p>
+        )}
       </PageHeading>
       <div className="flex items-center justify-between gap-4 flex-wrap mb-6">
         <div className="segmented">
@@ -151,7 +160,7 @@ function Dashboard() {
       {state.employer ? (
         <>
           <section className="workspace-section">
-            <SectionLabel>Hiring partner / cohort preview</SectionLabel>
+            <SectionLabel>Hiring partner / global impact preview</SectionLabel>
             <h2>Less paperwork. More potential.</h2>
             <p className="section-subtitle">
               One portable record brings together skills, preparation and engagement. Candidate data
@@ -259,7 +268,7 @@ function Dashboard() {
               </div>
             </section>
             <section>
-              <h2 className="section-title">Cohort scalability · illustrative</h2>
+              <h2 className="section-title">Global platform impact · illustrative</h2>
               <div className="readiness-row">
                 <Users className="text-primary" size={22} />
                 <div>
@@ -275,7 +284,7 @@ function Dashboard() {
                 </div>
               </div>
               <p className="muted-note">
-                Cohort counts are sample impact data, not live organization records.
+                Platform counts are illustrative global impact data, not live organization records.
               </p>
             </section>
           </div>

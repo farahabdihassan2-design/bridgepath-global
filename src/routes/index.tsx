@@ -213,14 +213,14 @@ function Overview() {
           </article>
         ))}
       </section>
-      <section className="impact-panel">
+      <section className="impact-panel" aria-labelledby="global-impact-heading">
         <div className="impact-intro">
           <div className="eyebrow">
             <span className="event-dot" />
-            Cohort scalability & impact
+            Global skill mobility
           </div>
-          <h3>Small steps. Collective impact.</h3>
-          <p>Replacing “brain waste” with pathways to education, decent work and belonging.</p>
+          <h2 id="global-impact-heading">Global platform impact</h2>
+          <p>Advancing global skill mobility through education, decent work and belonging.</p>
         </div>
         <div className="metric-grid">
           {[
@@ -268,7 +268,7 @@ function Overview() {
         </span>
         <span>
           <GraduationCap size={13} />
-          Illustrative cohort data <CircleCheck size={12} />
+          Illustrative global impact data <CircleCheck size={12} />
         </span>
       </div>
     </main>

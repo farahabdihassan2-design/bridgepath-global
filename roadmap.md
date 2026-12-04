@@ -24,3 +24,6 @@
 - [x] Add the ISO 4217 currency catalog and searchable country location filter.
 - [x] Update country-scoped compliance and official work-authorization resources.
 - [x] Verify global selectors, saved preferences, invoice and location flows.
+
+- [x] Refresh dashboard and homepage global impact copy and add a clear homepage impact heading.
+- [x] Replace JSON readiness export with a formatted PDF; verify saved profile data, download, and desktop/mobile layout.
